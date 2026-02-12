@@ -1,21 +1,85 @@
-colorscheme darkblue
-"set nu
+" =========================
+" Basic UI
+" =========================
+set nocompatible
 syntax on
-set vb
-set cursorline
-"set tw=78
-set ts=2
-set sw=2
 set background=dark
-"set textwidth=0
-set nottybuiltin
-set fileencoding=utf-8
-"set mouse=a
-"set mouse=nvch
-set filetype=on
+colorscheme darkblue
+set cursorline
 set laststatus=2
-:nnoremap <silent> <F8> :Tlist<CR>
+set showcmd
+set ruler
+
+" Optional line numbers (odkomentuj jeśli chcesz)
+" set number
+
+" =========================
+" Encoding
+" =========================
+set encoding=utf-8
+set fileencoding=utf-8
 set fileencodings=ucs-bom,utf-8,iso-8859-2,latin1
-"set fileencodings=iso-8859-2,latin1
-"set nofoldenable
-au BufNewFile,BufRead *.py,*.pyw        set expandtab ts=4 sw=4
+
+" =========================
+" Filetype detection + indent
+" =========================
+filetype plugin indent on
+
+" =========================
+" Tabs / Indent (defaults)
+" =========================
+set expandtab        " TAB -> spacje (globalnie bezpieczniej)
+set tabstop=2
+set shiftwidth=2
+set softtabstop=2
+set autoindent
+
+" Pokaż niewidoczne znaki (włącz/wyłącz szybko: <F6>)
+set list
+set listchars=tab:»·,trail:·,extends:›,precedes:‹,nbsp:␣
+nnoremap <silent> <F6> :set list!<CR>
+
+" =========================
+" Search
+" =========================
+set incsearch
+set hlsearch
+set ignorecase
+set smartcase
+
+" =========================
+" Better splits
+" =========================
+set splitbelow
+set splitright
+
+" =========================
+" Bells (mniej irytujące)
+" =========================
+set visualbell
+set t_vb=
+
+" =========================
+" Key mappings
+" =========================
+" Usuń spacje na końcach linii (przydatne w YAML) pod F9
+nnoremap <silent> <F9> :%s/\s\+$//e<CR>
+
+" (Jeśli używasz taglist, poprawny mapping bez ':')
+" nnoremap <silent> <F8> :Tlist<CR>
+
+" =========================
+" Language-specific settings
+" =========================
+
+" Python - 4 spacje
+autocmd FileType python setlocal tabstop=4 shiftwidth=4 softtabstop=4 expandtab
+
+" YAML - zawsze spacje, 2 wcięcia, żadnych tabów
+autocmd FileType yaml setlocal tabstop=2 shiftwidth=2 softtabstop=2 expandtab
+autocmd FileType yaml setlocal indentkeys-=0#   " mniej agresywnego autoindentu na '#'
+
+" Ansible często ma *.yml/*.yaml - to i tak łapie FileType yaml
+" Dodatkowo możesz włączyć:
+autocmd BufNewFile,BufRead */playbooks/*.yml,*/roles/*/*.yml setfiletype yaml
+
